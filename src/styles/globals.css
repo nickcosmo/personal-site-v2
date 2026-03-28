@@ -4,21 +4,22 @@
   font-family: Helvetica, Arial, sans-serif;
 
   /* Colors */
-  --primary-color: #fff;
-  --secondary-color: #000;
+  --primary-color: white;
+  --secondary-color: black;
   --accent-color: royalblue;
   --light-gray: lightgray;
 
   /* Spacing and Sizing */
+  --content-space-xl: 64px;
   --content-space-lg: 48px;
   --content-space-md: 24px;
   --content-space-sm: 12px;
   --content-space-xsm: 8px;
-  --border-width: 1.5px;
+  --border-width: 1px;
 
   /* Font Sizes */
-  --header-font-size: 3.6em;
-  --sub-header-font-size: 1.6em;
+  --header-font-size: 4em;
+  --sub-header-font-size: 2em;
   --body-font-size: 1em;
 }
 
@@ -28,20 +29,23 @@ body {
   background-color: var(--primary-color);
   background-image: url("/noise-light.png");
   color: var(--secondary-color);
+  padding: 0 var(--content-space-lg);
 }
 
 body {
+  border-right: 1px solid var(--secondary-color);
+  border-left: 1px solid var(--secondary-color);
   background: transparent;
   margin: auto;
-  max-width: 800px;
+  max-width: 850px;
   min-height: 100dvh;
   overflow-y: scroll;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-bottom: var(--content-space-md);
-  width: 60%;
-  font-size: 22px;
+  /* width: 60%; */
+  font-size: 20px;
 }
 
 main {
@@ -50,12 +54,13 @@ main {
 
 h1 {
   font-size: var(--header-font-size);
-  line-height: 1.2;
+  line-height: 1;
   word-wrap: normal;
   background-image: url("/blue-noise.png");
   background-clip: text;
   color: rgb(0 0 0 / 0%);
-  font-weight: 600;
+  font-weight: 400;
+  padding-bottom: var(--content-space-sm);
 }
 
 h2 {
@@ -63,6 +68,8 @@ h2 {
   background-image: url("/blue-noise.png");
   background-clip: text;
   color: rgb(0 0 0 / 0%);
+  margin-bottom: var(--content-space-md);
+  font-weight: 400;
 }
 
 a {
@@ -83,7 +90,7 @@ p {
 
 .bordered {
   border: var(--border-width) solid var(--secondary-color);
-  border-radius: 2.1rem;
+  /* border-radius: 2.1rem; */
   transition: all 0.2s ease;
   corner-shape: squircle;
 }

@@ -3,6 +3,7 @@
   flex-direction: row;
   align-items: center;
   gap: 1.2rem;
+  margin-top: var(--content-space-md);
 }
 
 .hero-image-container {
