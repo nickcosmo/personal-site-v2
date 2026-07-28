@@ -79,7 +79,7 @@ h1 {
 h2 {
   font-size: var(--sub-header-font-size);
   color: var(--accent-color);
-  margin-bottom: var(--content-space-md);
+  margin-bottom: var(--content-space-sm);
   font-weight: 400;
 }
 
