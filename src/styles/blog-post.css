@@ -34,6 +34,10 @@ code {
   text-decoration: underline;
 }
 
+h1 {
+  padding: 0;
+}
+
 h2,
 h3 {
   margin-top: calc(var(--content-space-lg));
@@ -47,7 +51,7 @@ img {
 }
 
 .blog-title {
-  margin-bottom: var(--content-space-md);
+  margin-bottom: var(--content-space-lg);
 }
 
 .title-container {
@@ -62,6 +66,10 @@ img {
 @media screen and (max-width: 800px) {
   code {
     font-size: 12px;
+  }
+
+  .blog-title {
+    margin-bottom: var(--content-space-md);
   }
 
   .blog-content h2,
