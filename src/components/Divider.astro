@@ -1,10 +1,21 @@
-<div class="divider-container">
+---
+interface Props {
+  margin?: "sm" | "md" | "lg";
+}
+
+const { margin = "md" } = Astro.props;
+---
+
+<div
+  class="divider-container"
+  style={`margin-bottom: var(--content-space-${margin})`}
+>
   <div class="divider"></div>
 </div>
 
 <style>
   .divider-container {
-    margin-bottom: var(--content-space-md);
+    margin-bottom: var(--content-space-${margin});
   }
 
   .divider {

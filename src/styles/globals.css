@@ -1,10 +1,15 @@
 @import "./reset.css";
 
+@font-face {
+  font-family: "Suisse";
+  src: url("/SuisseIntl-Book.otf");
+}
+
 :root {
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: "Suisse", Helvetica, Arial, sans-serif;
 
   /* Colors */
-  --primary-color: white;
+  --primary-color: #fefefe;
   --secondary-color: black;
   --accent-color: royalblue;
   --light-gray: lightgray;
@@ -15,11 +20,11 @@
   --content-space-md: 24px;
   --content-space-sm: 12px;
   --content-space-xsm: 8px;
-  --border-width: 1px;
+  --border-width: 1.5px;
 
   /* Font Sizes */
   --header-font-size: 4em;
-  --sub-header-font-size: 2em;
+  --sub-header-font-size: 1.7em;
   --body-font-size: 1em;
 }
 
@@ -27,14 +32,13 @@
 html,
 body {
   background-color: var(--primary-color);
-  background-image: url("/noise-light.png");
   color: var(--secondary-color);
   padding: 0 var(--content-space-lg);
 }
 
 body {
-  border-right: 1px solid var(--secondary-color);
-  border-left: 1px solid var(--secondary-color);
+  /* border-right: 1px solid var(--secondary-color); */
+  /* border-left: 1px solid var(--secondary-color); */
   background: transparent;
   margin: auto;
   max-width: 850px;
@@ -44,7 +48,6 @@ body {
   flex-direction: column;
   justify-content: center;
   padding-bottom: var(--content-space-md);
-  /* width: 60%; */
   font-size: 20px;
 }
 
@@ -52,22 +55,30 @@ main {
   flex: 1;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin: 0;
+  padding: 0;
+}
+
 h1 {
   font-size: var(--header-font-size);
   line-height: 1;
   word-wrap: normal;
-  background-image: url("/blue-noise.png");
-  background-clip: text;
-  color: rgb(0 0 0 / 0%);
+  color: var(--accent-color);
   font-weight: 400;
   padding-bottom: var(--content-space-sm);
 }
 
 h2 {
   font-size: var(--sub-header-font-size);
-  background-image: url("/blue-noise.png");
-  background-clip: text;
-  color: rgb(0 0 0 / 0%);
+  color: var(--accent-color);
   margin-bottom: var(--content-space-md);
   font-weight: 400;
 }
@@ -156,7 +167,7 @@ p {
 @media screen and (max-width: 800px) {
   h1 {
     font-size: 36px;
-    line-height: normal;
+    line-height: 1.15;
   }
 
   body {
@@ -172,6 +183,6 @@ p {
   }
 
   body {
-    width: 93%;
+    padding: 0;
   }
 }
