@@ -41,14 +41,21 @@ const { id, title, description, published, ogImage } = Astro.props;
   </head>
   <body>
     <Header />
-    <Divider />
+    <Divider margin="lg" />
     <div class="container fadeIn" transition:animate="none">
       <div class="title-container">
-        <h1>{title}</h1>
-        <p class="post-timestamp">
-          <time>{new Date(published).toLocaleDateString()}</time>
+        <h1 class="blog-title">{title}</h1>
+        <p>
+          <time
+            >{
+              new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(
+                new Date(published),
+              )
+            }</time
+          >
         </p>
       </div>
+      <Divider />
       <div class="blog-content">
         <slot />
       </div>

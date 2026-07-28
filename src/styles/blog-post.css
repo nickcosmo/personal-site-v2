@@ -12,15 +12,6 @@ pre {
   }
 }
 
-.post-timestamp {
-  background-color: var(--light-gray);
-  padding: 0.2em 0.5em;
-  border-radius: 0.9em;
-  display: inline-block;
-  margin-left: auto;
-  corner-shape: squircle;
-}
-
 code {
   background-color: var(--light-gray);
   color: var(--secondary-color);
@@ -55,8 +46,26 @@ img {
   margin: auto;
 }
 
+.blog-title {
+  margin-bottom: var(--content-space-md);
+}
+
+.title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: var(--content-space-lg);
+}
+
 @media screen and (max-width: 800px) {
   code {
     font-size: 12px;
+  }
+
+  .blog-content h2,
+  .blog-content h3 {
+    font-size: 1.7em;
   }
 }

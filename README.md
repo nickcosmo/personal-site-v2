@@ -8,6 +8,7 @@ The site is built using [Astro](https://astro.build/).
 ## TODO
 
 - [ ] Add tags for blog posts
+- [ ] Add link styling
 - [X] View/Page transitions
 - [X] Add footer
 - [X] og images for blog posts

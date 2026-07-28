@@ -1,15 +1,32 @@
-<div class="divider-container">
+---
+interface Props {
+  margin?: "sm" | "md" | "lg";
+}
+
+const { margin = "md" } = Astro.props;
+---
+
+<div
+  class="divider-container"
+  style={`margin-bottom: var(--content-space-${margin})`}
+>
   <div class="divider"></div>
 </div>
 
 <style>
   .divider-container {
-    margin-bottom: var(--content-space-lg);
+    margin-bottom: var(--content-space-${margin});
   }
 
   .divider {
     width: 100%;
     height: var(--border-width);
     background-color: var(--secondary-color);
+  }
+
+  @media screen and (max-width: 700px) {
+    .divider-container {
+      margin-bottom: var(--content-space-sm);
+    }
   }
 </style>
