@@ -1,149 +1,63 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import Logo from "./Logo.astro";
 ---
 
 <ClientRouter />
 <header transition:animate="none" transition:persist>
-  <div>
-    <p>
-      nick<span>cosmo</span>
-    </p>
-
-    <ul class="social-links">
-      <li>
-        <a
-          href="https://github.com/nickcosmo"
-          style="background-image: url(/github-mark.png);"></a>
-      </li>
-      <li>
-        <a
-          href="https://www.linkedin.com/in/nicholasclansing/"
-          style="background-image: url(/InBug-Black.png);"></a>
-      </li>
-    </ul>
+  <div class="wrap">
+    <a class="home" href="/" aria-label="nickcosmo, home">
+      <Logo />
+      <span>nickcosmo</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/blog">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
   </div>
-
-  <ul class="nav-links">
-    <li class="bordered bordered_active"><a href="/">HOME</a></li>
-    <li class="bordered bordered_active"><a href="/blog">BLOG</a></li>
-  </ul>
 </header>
 
 <style>
-  div:first-child {
-    display: flex;
-    flex-direction: row;
-  }
-
-  p {
-    letter-spacing: 1px;
-    font-size: 24px;
-    font-weight: 400;
-    padding: 0;
-    margin: 0;
-
-    span {
-      color: var(--accent-color);
-    }
-  }
-
+  /* Pinned, so the logo can be seen turning. Content fades out as it slides under */
   header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    padding: 14px 0 26px;
+    background: linear-gradient(var(--bg) 74%, transparent);
+    pointer-events: none;
+  }
+
+  .wrap {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    text-align: center;
-    margin: var(--content-space-md) 0;
   }
 
-  ul {
+  nav {
     display: flex;
-    padding: 0;
-    list-style-type: none;
+    gap: clamp(18px, 3vw, 32px);
   }
 
-  .social-links li {
-    margin-left: 10px;
-    display: flex;
+  a {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    min-height: 44px;
+    pointer-events: auto;
   }
 
-  .social-links a {
-    text-decoration: none;
-    width: 25px;
-    height: 25px;
-    object-fit: contain;
-    background-size: cover;
-    display: inline-block;
+  a:hover {
+    color: var(--blue);
   }
 
-  .social-links a:hover {
-    opacity: 0.6;
+  .home {
+    gap: 10px;
   }
 
-  .nav-links li {
-    color: var(--secondary-color);
-    margin: 0 5px;
-    cursor: pointer;
-
-    > a {
-      text-decoration: none;
-      display: block;
-      margin: 1px 15px;
-      height: 100%;
-      color: var(--secondary-color);
-    }
-  }
-
-  .nav-links li:last-child {
-    margin-right: 0px;
-  }
-
-  @media (hover: none) {
-    /* Target only devices with no hover ability */
-
-    /* TODO - wip interaction animation for mobile */
-    /* .nav-links li {
-      transition: transform 0.2s ease;
-      box-shadow: 3px 5px var(--secondary-color);
-    }
-
-    .nav-links li:active {
-      transform: translateX(3px) translateY(4px);
-      box-shadow: none;
-    } */
-  }
-
-  @media screen and (max-width: 800px) {
-    p {
-      font-size: 16px;
-    }
-
-    .social-links a {
-      width: 15px;
-      height: 15px;
-    }
-
-    .social-links li {
-      margin-left: 8px;
-    }
-
-    .nav-links li {
-      margin: 0 5px;
-      font-size: 14px;
-
-      > a {
-        margin: 2px 15px;
-      }
-    }
-
-    .nav-links li:last-child {
-      margin-right: 0px;
-    }
-
-    header {
-      margin: var(--content-space-sm) 0;
+  @media (max-width: 479px) {
+    .home span {
+      display: none;
     }
   }
 </style>

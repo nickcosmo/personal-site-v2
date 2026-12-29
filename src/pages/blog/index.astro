@@ -1,63 +1,29 @@
 ---
-import Divider from "../../components/Divider.astro";
 import Layout from "../../layouts/Layout.astro";
-import "../../styles/globals.css";
-import { getCollection } from "astro:content";
-
-const blog = await getCollection("blog");
-
-const allPosts = blog
-  .filter((post) => !!post.data.published)
-  .sort(
-    (a, b) =>
-      (b.data.published || 0).valueOf() - (a.data.published || 0).valueOf(),
-  );
+import PostList from "../../components/PostList.astro";
 ---
 
-<Layout>
-  <div class="container">
-    <h1>Blog</h1>
-    <p>
-      My goals here are to document my experience building things for the web,
-      to explore new ideas and technologies, and to solidify my learnings
-      through this medium.
+<Layout
+  title="Writing | Nick Cosmo"
+  description="Nick Cosmo on building things for the web, with posts on PostgreSQL, NestJS and TypeScript."
+  path="/blog"
+>
+  <main class="wrap page">
+    <h1>Writing</h1>
+    <p class="large intro">
+      My goals here are to document my experience building things for the web, to
+      explore new ideas and technologies, and to solidify my learnings through
+      this medium.
     </p>
-  </div>
-  <div class="container">
-    <Divider />
-    <h2>Recent Posts</h2>
-    <ul>
-      {
-        allPosts.map((post) => (
-          <li class="post">
-            <a href={`/blog/${post.id.split("/").pop() || ""}`}>
-              {post.data.title}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+    <section class="row">
+      <h2 class="label">Recent posts</h2>
+      <PostList />
+    </section>
+  </main>
 </Layout>
 
 <style>
-  .post a {
-    width: 100%;
-    display: block;
-    height: 100%;
-    color: var(--secondary-color);
-  }
-
-  .post:hover {
-    color: var(--accent-color);
-
-    > a {
-      text-decoration: underline;
-      color: var(--accent-color);
-    }
-  }
-
-  p {
-    margin: 0;
+  .intro {
+    margin-top: 20px;
   }
 </style>

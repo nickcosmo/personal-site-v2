@@ -1,48 +1,31 @@
 ---
 import Header from "../components/Header.astro";
-import Divider from "../components/Divider.astro";
 import Footer from "../components/Footer.astro";
 import BaseHead from "../components/BaseHead.astro";
+
+import "../styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = "Nick Cosmo",
+  description = "I’m a software engineer and web developer based in Portland, OR. I specialize in the JavaScript and TypeScript ecosystem and I’m passionate about building products and features that solve hard problems and enhance user experiences.",
+  path = "/",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead />
-
-    <!-- Title / Description -->
-    <title>Nick Cosmo</title>
-    <meta
-      property="description"
-      content="I’m a software engineer and web developer based in Portland,
-        OR. I specialize in the JavaScript and TypeScript ecosystem and I’m
-        passionate about building products and features that solve hard problems
-        and enhance user experiences."
-    />
-
-    <!-- OG Tags -->
-    <meta property="og:title" content="Nick Cosmo" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.nickcosmo.com/" />
-    <meta
-      property="og:description"
-      content="I’m a software engineer and web developer based in Portland,
-        OR. I specialize in the JavaScript and TypeScript ecosystem and I’m
-        passionate about building products and features that solve hard problems
-        and enhance user experiences."
-    />
-    <meta
-      property="og:image"
-      content="https://www.nickcosmo.com/og-image.png"
-    />
-    <meta property="og:image:alt" content="" />
+    <BaseHead title={title} description={description} path={path} />
   </head>
   <body>
     <Header />
-    <Divider margin="lg" />
-    <main class="fadeIn" transition:animate="none">
-      <slot />
-    </main>
+    <slot />
     <Footer />
   </body>
 </html>

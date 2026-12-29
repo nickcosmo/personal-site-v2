@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -58.5 96 96">
+  <!-- 6 units = 1px at 16px, so the base and center lines land on whole pixels -->
+  <rect x="-48" y="-58.5" width="96" height="96" rx="18" fill="#131312"/>
+  <path d="M0 -45L39 22.5H-39ZM0 0V-45M0 0L39 22.5M0 0L-39 22.5" fill="none" stroke="#ece9e0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
