@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+
+// Published posts, newest first
+const posts = (await getCollection("blog"))
+  .filter((post) => !!post.data.published)
+  .sort((a, b) => b.data.published!.valueOf() - a.data.published!.valueOf());
+
+const month = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<ul class="list">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id.split("/").pop()}`}>
+          <b>{post.data.title}</b>
+          <time datetime={post.data.published!.toISOString().slice(0, 10)}>
+            {month.format(post.data.published)}
+          </time>
+        </a>
+      </li>
+    ))
+  }
+</ul>

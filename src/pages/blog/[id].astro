@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import "../../styles/globals.css";
 import "../../styles/blog-post.css";
 import { render } from "astro:content";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
@@ -20,8 +19,9 @@ export async function getStaticPaths() {
           id,
         },
         props: {
-          id: post.id,
+          id,
           title: post.data.title,
+          description: post.data.description,
           published: post.data.published,
           ogImage: post.data.ogImage,
           Content,
@@ -36,16 +36,13 @@ export async function getStaticPaths() {
 interface Props {
   id: string;
   title: string;
-  author: string;
   description: string;
-  tags: string[];
-  ogImage: string;
+  ogImage?: string;
   published: Date;
   Content: AstroComponentFactory;
 }
 
-const { title, published, Content, id, author, description, tags, ogImage } =
-  Astro.props;
+const { title, published, Content, id, description, ogImage } = Astro.props;
 ---
 
 <BlogPostLayout
@@ -53,11 +50,7 @@ const { title, published, Content, id, author, description, tags, ogImage } =
   id={id}
   published={published}
   ogImage={ogImage}
-  author={author}
   description={description}
-  tags={tags}
 >
   <Content />
 </BlogPostLayout>
-
-<style></style>

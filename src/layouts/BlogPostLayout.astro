@@ -1,6 +1,5 @@
 ---
 import Header from "../components/Header.astro";
-import Divider from "../components/Divider.astro";
 import Footer from "../components/Footer.astro";
 
 import "../styles/globals.css";
@@ -9,59 +8,53 @@ import BaseHead from "../components/BaseHead.astro";
 interface Props {
   id: string;
   title: string;
-  author: string;
   description: string;
-  tags: string[];
   published: string | Date;
   ogImage?: string;
 }
 
 const { id, title, description, published, ogImage } = Astro.props;
+
+const date = new Date(published);
+const longDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(date);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead />
-
-    <!-- Title / Description -->
-    <title>{title}</title>
-    <meta property="description" content={description} />
-
-    <!-- OG Tags -->
-    <meta property="og:title" content={title} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://www.nickcosmo.com/blog/${id}`} />
-    <meta property="og:description" content={description} />
-    <meta
-      property="og:image"
-      content={`https://www.nickcosmo.com/${ogImage || "og-image.png"}`}
+    <BaseHead
+      title={title}
+      description={description}
+      path={`/blog/${id}`}
+      image={ogImage}
     />
-    <meta property="og:image:alt" content="" />
   </head>
   <body>
     <Header />
-    <Divider margin="lg" />
-    <div class="container fadeIn" transition:animate="none">
-      <div class="title-container">
-        <h1 class="blog-title">{title}</h1>
-        <p>
-          <time
-            >{
-              new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(
-                new Date(published),
-              )
-            }</time
-          >
-        </p>
-      </div>
-      <Divider />
-      <div class="blog-content">
-        <slot />
-      </div>
-    </div>
+    <main class="wrap page">
+      <article class="row">
+        <p class="label"><time datetime={date.toISOString().slice(0, 10)}>{longDate}</time></p>
+        <h1 class="post-title">{title}</h1>
+        <div class="blog-content">
+          <slot />
+        </div>
+      </article>
+    </main>
     <Footer />
   </body>
 </html>
 
-<style is:global></style>
+<style>
+  .blog-content {
+    margin-top: clamp(20px, 3vw, 40px);
+  }
+
+  @media (min-width: 800px) {
+    .blog-content {
+      grid-column: 2;
+    }
+  }
+</style>

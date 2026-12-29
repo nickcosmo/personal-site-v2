@@ -1,0 +1,148 @@
+---
+// The six edges of a real tetrahedron, one corner pointing straight at you.
+// Seen that way the three inner edges sit 120 degrees apart: the isometric view.
+// It spins in on load, turns with scrolling and clicks back into this pose.
+---
+
+<tetra-logo>
+  <svg viewBox="-48 -60 96 96" width="40" height="40" aria-hidden="true">
+    <path d="M0 -49L42.5 24.5L-42.5 24.5ZM0 0V-49M0 0L42.5 24.5M0 0L-42.5 24.5"></path>
+  </svg>
+</tetra-logo>
+
+<script>
+  const TURN = 0.45; // degrees per scrolled pixel
+  const HALF = 180; // a half turn gives the same outline, so it can rest there
+  const SPIN_IN = 720; // degrees turned on load
+  const SCALE = 52;
+
+  const CORNERS = [
+    [0, 0, 1],
+    [0, 0.9428, -0.3333],
+    [0.8165, -0.4714, -0.3333],
+    [-0.8165, -0.4714, -0.3333],
+  ];
+  const EDGES = [
+    [1, 2],
+    [2, 3],
+    [3, 1],
+    [0, 1],
+    [0, 2],
+    [0, 3],
+  ];
+
+  class TetraLogo extends HTMLElement {
+    #still = matchMedia("(prefers-reduced-motion: reduce)");
+    #lines: SVGLineElement[] = [];
+    #now = -SPIN_IN;
+    #want = 0;
+    #scroll = 0;
+    #frame = 0;
+    #last = 0;
+    #rest = 0;
+    #events?: AbortController;
+
+    connectedCallback() {
+      // The header persists between pages, so this can run more than once
+      if (!this.#lines.length) {
+        this.#lines = EDGES.map(() =>
+          document.createElementNS("http://www.w3.org/2000/svg", "line"),
+        );
+        this.querySelector("svg")!.replaceChildren(...this.#lines);
+        if (this.#still.matches) this.#now = 0;
+        this.#paint();
+      }
+      this.#events = new AbortController();
+      const { signal } = this.#events;
+      this.#scroll = scrollY;
+      addEventListener("scroll", this.#onScroll, { passive: true, signal });
+      this.closest("a")?.addEventListener("pointerenter", this.#onHover, {
+        signal,
+      });
+      this.#wake();
+    }
+
+    disconnectedCallback() {
+      this.#events?.abort();
+      clearTimeout(this.#rest);
+      cancelAnimationFrame(this.#frame);
+      this.#frame = 0;
+      this.#want = Math.round(this.#want / HALF) * HALF;
+    }
+
+    #onScroll = () => {
+      // A jump, such as a link to a section, counts as one screen at most
+      const moved = Math.max(
+        -innerHeight,
+        Math.min(innerHeight, scrollY - this.#scroll),
+      );
+      this.#scroll = scrollY;
+      if (this.#still.matches) return;
+      this.#want += moved * TURN;
+      clearTimeout(this.#rest);
+      this.#rest = window.setTimeout(() => {
+        this.#want = Math.round(this.#want / HALF) * HALF;
+        this.#wake();
+      }, 140);
+      this.#wake();
+    };
+
+    #onHover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || this.#still.matches) return;
+      this.#want += HALF;
+      this.#wake();
+    };
+
+    #wake() {
+      if (!this.#frame && this.#now !== this.#want) {
+        this.#frame = requestAnimationFrame(this.#step);
+      }
+    }
+
+    #step = (time: number) => {
+      this.#frame = 0;
+      const dt = Math.min(0.05, (time - this.#last) / 1000 || 0.016);
+      this.#last = time;
+      this.#now += (this.#want - this.#now) * (1 - Math.exp(-dt * 3.6));
+      if (Math.abs(this.#want - this.#now) < 0.05) this.#now = this.#want;
+      this.#paint();
+      this.#wake();
+    };
+
+    #paint() {
+      const angle = (this.#now * Math.PI) / 180;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const points = CORNERS.map(([x, y, z]) => [(x * cos + z * sin) * SCALE, -y * SCALE]);
+
+      EDGES.forEach(([a, b], i) => {
+        const line = this.#lines[i];
+        line.setAttribute("x1", points[a][0].toFixed(2));
+        line.setAttribute("y1", points[a][1].toFixed(2));
+        line.setAttribute("x2", points[b][0].toFixed(2));
+        line.setAttribute("y2", points[b][1].toFixed(2));
+      });
+    }
+  }
+
+  if (!customElements.get("tetra-logo")) {
+    customElements.define("tetra-logo", TetraLogo);
+  }
+</script>
+
+<style>
+  tetra-logo {
+    display: block;
+    flex: none;
+  }
+
+  svg {
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 4.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--blue) 50%, transparent));
+  }
+</style>

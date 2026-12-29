@@ -1,7 +1,36 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the page, such as /blog */
+  path: string;
+  /** File in public/, 1200x627 */
+  image?: string;
+}
+
+const { title, description, path, image = "og-image.png" } = Astro.props;
+const site = "https://www.nickcosmo.com";
+---
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/favicon16x16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/favicon32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#131312" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content="Nick Cosmo" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+
+<!-- Link previews -->
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={`${site}${path}`} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={`${site}/${image}`} />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
