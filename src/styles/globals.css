@@ -110,13 +110,14 @@ h1 {
 }
 
 .large a {
-  color: var(--blue);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
 .large a:hover {
+  color: var(--blue);
   text-shadow: 0 0 0.5em color-mix(in srgb, var(--blue) 70%, transparent);
 }
 
